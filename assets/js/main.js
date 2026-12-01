@@ -90,6 +90,8 @@
       e.preventDefault();
       if (!form.reportValidity()) return;
       var body = collect(form).join("\n");
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: "formulaire_envoye", formulaire: subject });
       window.location.href = "mailto:" + CONTACT_EMAIL +
         "?subject=" + encodeURIComponent(subject) +
         "&body=" + encodeURIComponent(body + "\n\n— Envoyé depuis le site Pare Brise Express");
@@ -101,6 +103,8 @@
       wa.addEventListener("click", function () {
         if (!form.reportValidity()) return;
         var text = subject + "\n\n" + collect(form).join("\n");
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: "formulaire_whatsapp", formulaire: subject });
         window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text), "_blank", "noopener");
         if (success) success.classList.add("show");
       });

@@ -18,7 +18,7 @@
   var CONFIG = {
     ga4Id: "",        // ex. "G-XXXXXXXXXX"  (Google Analytics 4)
     adsId: "",        // ex. "AW-XXXXXXXXXX" (Google Ads)
-    gtmId: "",        // ex. "GTM-XXXXXXX"   (Google Tag Manager)
+    gtmId: "GTM-M82DDBW9", // Google Tag Manager (compte « Pare brise 30 »)
     maxAgeDays: 182,  // durée de conservation du choix : 6 mois (CNIL)
     storageKey: "pbe-consent",
     policyUrl: "cookies.html"
