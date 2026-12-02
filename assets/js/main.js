@@ -95,6 +95,12 @@
     hp.setAttribute("aria-hidden", "true"); hp.className = "hp-field";
     form.appendChild(hp);
 
+    var pending = document.createElement("p");
+    pending.className = "form-pending"; pending.setAttribute("role", "status");
+    pending.textContent = "Envoi en cours, cela peut prendre quelques secondes…";
+    if (submitBtn && submitBtn.parentNode) submitBtn.parentNode.parentNode.insertBefore(pending, submitBtn.parentNode.nextSibling);
+    else form.appendChild(pending);
+
     var error = document.createElement("div");
     error.className = "form-error"; error.setAttribute("role", "alert");
     if (success) success.parentNode.insertBefore(error, success.nextSibling); else form.appendChild(error);
@@ -116,11 +122,17 @@
       if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Envoi en cours…"; }
       error.classList.remove("show");
       if (success) success.classList.remove("show");
+      pending.classList.add("show");
+
+      // délai maximum : au-delà, on propose les solutions de secours
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
 
       fetch(FORM_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
+        signal: ctrl ? ctrl.signal : undefined
       }).then(function (r) { return r.json(); }).then(function (d) {
         if (!d || (d.success !== true && d.success !== "true")) throw new Error("envoi refusé");
         // Suivi Google Ads / GTM : demande réellement reçue
@@ -133,6 +145,8 @@
           "ou <a href=\"https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(subject + "\n\n" + asLines(fields).join("\n")) + "\" target=\"_blank\" rel=\"noopener\">par WhatsApp</a>.";
         error.classList.add("show");
       }).then(function () {
+        clearTimeout(timer);
+        pending.classList.remove("show");
         if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = label; }
       });
     });
