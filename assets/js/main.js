@@ -7,7 +7,7 @@
   // Envoi des formulaires vers CONTACT_EMAIL :
   // - Web3Forms (recommandé, réception instantanée) dès que la clé est renseignée ;
   // - sinon FormSubmit (formsubmit.co).
-  var WEB3FORMS_KEY = ""; // clé d'accès Web3Forms (web3forms.com), liée à CONTACT_EMAIL
+  var WEB3FORMS_KEY = "a52e4019-1e38-4a5a-b0a4-b46c816bfa7b"; // clé d'accès Web3Forms (web3forms.com), liée à CONTACT_EMAIL
   var FORM_ENDPOINT = WEB3FORMS_KEY ? "https://api.web3forms.com/submit" : "https://formsubmit.co/ajax/" + CONTACT_EMAIL;
   var WHATSAPP_NUMBER = "33759870845"; // format international sans "+" ni espaces
 
