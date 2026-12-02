@@ -21,7 +21,7 @@ SAS au capital de 1 000 € – RCS Nîmes 106 576 226 – Calvisson (30420).
 
 ## ⚠️ À remplacer avant la mise en ligne
 
-Téléphone et WhatsApp : **06 26 15 93 77** (déjà en place).
+Téléphone et WhatsApp : **07 59 87 08 45** (déjà en place).
 E-mail : **parebriseexpress30@gmail.com** (déjà en place).
 
 Faire un « rechercher / remplacer » dans **tous les fichiers** :

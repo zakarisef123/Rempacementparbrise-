@@ -6,7 +6,7 @@
   var CONTACT_EMAIL = "parebriseexpress30@gmail.com";
   // Envoi des formulaires : service FormSubmit (formsubmit.co) vers CONTACT_EMAIL
   var FORM_ENDPOINT = "https://formsubmit.co/ajax/" + CONTACT_EMAIL;
-  var WHATSAPP_NUMBER = "33626159377"; // format international sans "+" ni espaces
+  var WHATSAPP_NUMBER = "33759870845"; // format international sans "+" ni espaces
 
   /* ---------- Aperçu d'une palette : ajouter ?palette=nom à l'adresse ---------- */
   var preview = new URLSearchParams(window.location.search).get("palette");
@@ -123,6 +123,9 @@
         body: JSON.stringify(payload)
       }).then(function (r) { return r.json(); }).then(function (d) {
         if (!d || (d.success !== true && d.success !== "true")) throw new Error("envoi refusé");
+        // Suivi Google Ads / GTM : demande réellement reçue
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: "formulaire_envoye", formulaire: subject });
         if (success) success.classList.add("show");
         form.reset();
       }).catch(function () {
@@ -139,6 +142,8 @@
       wa.addEventListener("click", function () {
         if (!form.reportValidity()) return;
         var text = subject + "\n\n" + asLines(collect(form)).join("\n");
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: "formulaire_whatsapp", formulaire: subject });
         window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text), "_blank", "noopener");
       });
     }
