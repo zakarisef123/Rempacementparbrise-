@@ -958,3 +958,10 @@ body.cmp-open .wa-float { bottom: 230px; }
 .mobile-cta .btn--whatsapp { background: #1e231a; border-color: rgba(150,218,11,.45); }
 .mode-card .mode-actions { margin-top: auto; }
 .mode-card .mode-actions .btn { margin-top: 0; }
+
+/* Formulaires : champ piège anti-robots et message d'erreur */
+.hp-field { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
+.form-error { display: none; margin-top: 16px; padding: 14px 16px; border-radius: 12px; background: #2a1414; border: 1px solid #6b2a2a; color: #ffd6d6; font-size: .95rem; }
+.form-error.show { display: block; }
+.form-error a { color: #fff; text-decoration: underline; }
+button[disabled] { opacity: .7; cursor: wait; }
