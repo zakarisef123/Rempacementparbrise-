@@ -60,12 +60,13 @@ médiateur de la consommation.
 ## Formulaires
 
 Les formulaires de devis et de contact sont envoyés directement par e-mail à
-**parebriseexpress30@gmail.com** via le service gratuit FormSubmit (formsubmit.co),
-sans serveur. Adresse modifiable dans `assets/js/main.js` (`CONTACT_EMAIL`).
+**parebriseexpress30@gmail.com**, sans serveur :
 
-**Activation (une seule fois)** : à la première demande envoyée depuis le site en ligne,
-FormSubmit envoie un e-mail « Activate Form » à cette adresse : cliquer sur le bouton
-d'activation. Les demandes suivantes arrivent ensuite directement dans la boîte mail.
+- **Web3Forms** (recommandé, réception instantanée) : créer une clé d'accès gratuite sur
+  web3forms.com avec cette adresse, puis la coller dans `WEB3FORMS_KEY` en haut de
+  `assets/js/main.js`.
+- Tant que la clé est vide, l'envoi passe par **FormSubmit** (formsubmit.co), qui demande
+  une activation par e-mail (« Activate Form ») à la première demande.
 En cas d'échec d'envoi, le visiteur peut transmettre sa demande par sa messagerie ou WhatsApp.
 
 ## Mise en ligne (GitHub Pages)

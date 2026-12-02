@@ -4,8 +4,11 @@
 
   /* Coordonnées utilisées par les formulaires (à modifier si besoin) */
   var CONTACT_EMAIL = "parebriseexpress30@gmail.com";
-  // Envoi des formulaires : service FormSubmit (formsubmit.co) vers CONTACT_EMAIL
-  var FORM_ENDPOINT = "https://formsubmit.co/ajax/" + CONTACT_EMAIL;
+  // Envoi des formulaires vers CONTACT_EMAIL :
+  // - Web3Forms (recommandé, réception instantanée) dès que la clé est renseignée ;
+  // - sinon FormSubmit (formsubmit.co).
+  var WEB3FORMS_KEY = ""; // clé d'accès Web3Forms (web3forms.com), liée à CONTACT_EMAIL
+  var FORM_ENDPOINT = WEB3FORMS_KEY ? "https://api.web3forms.com/submit" : "https://formsubmit.co/ajax/" + CONTACT_EMAIL;
   var WHATSAPP_NUMBER = "33759870845"; // format international sans "+" ni espaces
 
   /* ---------- Aperçu d'une palette : ajouter ?palette=nom à l'adresse ---------- */
@@ -115,8 +118,14 @@
       if (hp.value) return;
       if (!form.reportValidity()) return;
       var fields = collect(form);
-      var payload = { _subject: subject, _template: "table", _captcha: "false" };
-      fields.forEach(function (f) { payload[f.label] = f.value; if (f.name === "email") payload._replyto = f.value; });
+      var payload;
+      if (WEB3FORMS_KEY) {
+        payload = { access_key: WEB3FORMS_KEY, subject: subject, from_name: "Site PARE BRISE EXPRESS", botcheck: "" };
+        fields.forEach(function (f) { payload[f.label] = f.value; if (f.name === "email") payload.replyto = f.value; });
+      } else {
+        payload = { _subject: subject, _template: "table", _captcha: "false" };
+        fields.forEach(function (f) { payload[f.label] = f.value; if (f.name === "email") payload._replyto = f.value; });
+      }
 
       var label = submitBtn ? submitBtn.innerHTML : "";
       if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Envoi en cours…"; }
