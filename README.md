@@ -22,12 +22,12 @@ SAS au capital de 1 000 € – RCS Nîmes 106 576 226 – Calvisson (30420).
 ## ⚠️ À remplacer avant la mise en ligne
 
 Téléphone et WhatsApp : **07 59 87 08 45** (déjà en place).
+E-mail : **parebriseexpress30@gmail.com** (déjà en place).
 
 Faire un « rechercher / remplacer » dans **tous les fichiers** :
 
 | Valeur provisoire | À remplacer par |
 |---|---|
-| `contact@parebrise-express.fr` | Adresse e-mail réelle (aussi dans `assets/js/main.js`) |
 | `https://www.parebrise-express.fr` | Nom de domaine réel |
 | `Lun – Sam : 8h00 – 19h00` | Horaires réels |
 
@@ -59,8 +59,14 @@ médiateur de la consommation.
 
 ## Formulaires
 
-Le site étant statique, les formulaires de devis/contact ouvrent la messagerie du
-visiteur (e-mail pré-rempli) ou WhatsApp avec le message pré-rempli. Aucun serveur n'est nécessaire.
+Les formulaires de devis et de contact sont envoyés directement par e-mail à
+**parebriseexpress30@gmail.com** via le service gratuit FormSubmit (formsubmit.co),
+sans serveur. Adresse modifiable dans `assets/js/main.js` (`CONTACT_EMAIL`).
+
+**Activation (une seule fois)** : à la première demande envoyée depuis le site en ligne,
+FormSubmit envoie un e-mail « Activate Form » à cette adresse : cliquer sur le bouton
+d'activation. Les demandes suivantes arrivent ensuite directement dans la boîte mail.
+En cas d'échec d'envoi, le visiteur peut transmettre sa demande par sa messagerie ou WhatsApp.
 
 ## Mise en ligne (GitHub Pages)
 

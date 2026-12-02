@@ -3,7 +3,9 @@
   "use strict";
 
   /* Coordonnées utilisées par les formulaires (à modifier si besoin) */
-  var CONTACT_EMAIL = "contact@parebrise-express.fr";
+  var CONTACT_EMAIL = "parebriseexpress30@gmail.com";
+  // Envoi des formulaires : service FormSubmit (formsubmit.co) vers CONTACT_EMAIL
+  var FORM_ENDPOINT = "https://formsubmit.co/ajax/" + CONTACT_EMAIL;
   var WHATSAPP_NUMBER = "33759870845"; // format international sans "+" ni espaces
 
   /* ---------- Aperçu d'une palette : ajouter ?palette=nom à l'adresse ---------- */
@@ -64,49 +66,85 @@
   });
 
   /* ---------- Formulaires (devis / contact) ----------
-     Le site est statique : la demande est transmise par e-mail
-     (ouverture de la messagerie) ou par WhatsApp. */
+     La demande est envoyée directement par e-mail (service FormSubmit).
+     En cas d'échec, le visiteur peut l'envoyer depuis sa messagerie ou WhatsApp. */
   function collect(form) {
-    var lines = [];
+    var fields = [];
     var data = new FormData(form);
     var seen = {};
     form.querySelectorAll("[name]").forEach(function (field) {
       var name = field.name;
-      if (seen[name] || name === "consentement") return;
+      if (seen[name] || name === "consentement" || name.charAt(0) === "_") return;
       seen[name] = true;
       var values = data.getAll(name).filter(function (v) { return String(v).trim() !== ""; });
       if (!values.length) return;
-      var label = field.getAttribute("data-label") || name;
-      lines.push(label + " : " + values.join(", "));
+      fields.push({ name: name, label: field.getAttribute("data-label") || name, value: values.join(", ") });
     });
-    return lines;
+    return fields;
   }
+  function asLines(fields) { return fields.map(function (f) { return f.label + " : " + f.value; }); }
 
   document.querySelectorAll("form[data-request]").forEach(function (form) {
     var subject = form.getAttribute("data-request");
     var success = form.querySelector(".form-success");
+    var submitBtn = form.querySelector('button[type="submit"]');
+
+    // champ piège anti-robots, invisible pour les visiteurs
+    var hp = document.createElement("input");
+    hp.type = "text"; hp.name = "_honey"; hp.tabIndex = -1; hp.autocomplete = "off";
+    hp.setAttribute("aria-hidden", "true"); hp.className = "hp-field";
+    form.appendChild(hp);
+
+    var error = document.createElement("div");
+    error.className = "form-error"; error.setAttribute("role", "alert");
+    if (success) success.parentNode.insertBefore(error, success.nextSibling); else form.appendChild(error);
+
+    function mailtoHref(fields) {
+      return "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(asLines(fields).join("\n") + "\n\n— Envoyé depuis le site Pare Brise Express");
+    }
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (hp.value) return;
       if (!form.reportValidity()) return;
-      var body = collect(form).join("\n");
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: "formulaire_envoye", formulaire: subject });
-      window.location.href = "mailto:" + CONTACT_EMAIL +
-        "?subject=" + encodeURIComponent(subject) +
-        "&body=" + encodeURIComponent(body + "\n\n— Envoyé depuis le site Pare Brise Express");
-      if (success) success.classList.add("show");
+      var fields = collect(form);
+      var payload = { _subject: subject, _template: "table", _captcha: "false" };
+      fields.forEach(function (f) { payload[f.label] = f.value; if (f.name === "email") payload._replyto = f.value; });
+
+      var label = submitBtn ? submitBtn.innerHTML : "";
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Envoi en cours…"; }
+      error.classList.remove("show");
+      if (success) success.classList.remove("show");
+
+      fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        if (!d || (d.success !== true && d.success !== "true")) throw new Error("envoi refusé");
+        // Suivi Google Ads / GTM : demande réellement reçue
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: "formulaire_envoye", formulaire: subject });
+        if (success) success.classList.add("show");
+        form.reset();
+      }).catch(function () {
+        error.innerHTML = "L'envoi n'a pas abouti. Vous pouvez <a href=\"" + mailtoHref(fields) + "\">l'envoyer depuis votre messagerie</a> " +
+          "ou <a href=\"https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(subject + "\n\n" + asLines(fields).join("\n")) + "\" target=\"_blank\" rel=\"noopener\">par WhatsApp</a>.";
+        error.classList.add("show");
+      }).then(function () {
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = label; }
+      });
     });
 
     var wa = form.querySelector("[data-whatsapp]");
     if (wa) {
       wa.addEventListener("click", function () {
         if (!form.reportValidity()) return;
-        var text = subject + "\n\n" + collect(form).join("\n");
+        var text = subject + "\n\n" + asLines(collect(form)).join("\n");
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({ event: "formulaire_whatsapp", formulaire: subject });
         window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text), "_blank", "noopener");
-        if (success) success.classList.add("show");
       });
     }
   });
