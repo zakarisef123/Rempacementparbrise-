@@ -10,7 +10,7 @@
        Clé vide = envoi par FormSubmit (formsubmit.co) vers l'adresse. */
   var FORMS = {
     contact: { email: "seftzakari213@gmail.com", web3formsKey: "a52e4019-1e38-4a5a-b0a4-b46c816bfa7b" },
-    devis:   { email: "parebriseexpress30@gmail.com", web3formsKey: "" }
+    devis:   { email: "seftzakari213@gmail.com", web3formsKey: "a52e4019-1e38-4a5a-b0a4-b46c816bfa7b" }
   };
   var WHATSAPP_NUMBER = "33759870845"; // format international sans "+" ni espaces
 
