@@ -59,15 +59,19 @@ médiateur de la consommation.
 
 ## Formulaires
 
-Les formulaires de devis et de contact sont envoyés directement par e-mail à
-**parebriseexpress30@gmail.com**, sans serveur :
+Les demandes sont envoyées directement par e-mail, sans serveur. La destination se règle
+**formulaire par formulaire** dans `FORMS`, en haut de `assets/js/main.js` :
 
-- **Web3Forms** (recommandé, réception instantanée) : créer une clé d'accès gratuite sur
-  web3forms.com avec cette adresse, puis la coller dans `WEB3FORMS_KEY` en haut de
-  `assets/js/main.js`.
-- Tant que la clé est vide, l'envoi passe par **FormSubmit** (formsubmit.co), qui demande
-  une activation par e-mail (« Activate Form ») à la première demande.
-En cas d'échec d'envoi, le visiteur peut transmettre sa demande par sa messagerie ou WhatsApp.
+| Formulaire | Reçu sur | Service |
+|---|---|---|
+| Contact (`contact.html`) | seftzakari213@gmail.com | Web3Forms (clé `a52e4019-…`) |
+| Devis (`devis.html`) | parebriseexpress30@gmail.com | FormSubmit, en attendant une clé Web3Forms |
+
+Une clé Web3Forms se crée gratuitement sur web3forms.com **avec l'adresse qui doit recevoir
+les demandes**. Sans clé, FormSubmit demande une activation par e-mail à la première demande.
+
+Suivi : à chaque envoi réussi, les événements `formulaire_envoye` et `generate_lead`
+(objectif Google Ads « Envoi de formulaire pour prospects ») sont envoyés au dataLayer (GTM).
 
 ## Mise en ligne (GitHub Pages)
 

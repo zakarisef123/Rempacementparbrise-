@@ -4,11 +4,14 @@
 
   /* Coordonnées utilisées par les formulaires (à modifier si besoin) */
   var CONTACT_EMAIL = "parebriseexpress30@gmail.com";
-  // Envoi des formulaires vers CONTACT_EMAIL :
-  // - Web3Forms (recommandé, réception instantanée) dès que la clé est renseignée ;
-  // - sinon FormSubmit (formsubmit.co).
-  var WEB3FORMS_KEY = "a52e4019-1e38-4a5a-b0a4-b46c816bfa7b"; // clé d'accès Web3Forms (web3forms.com), liée à CONTACT_EMAIL
-  var FORM_ENDPOINT = WEB3FORMS_KEY ? "https://api.web3forms.com/submit" : "https://formsubmit.co/ajax/" + CONTACT_EMAIL;
+  /* Destination des demandes, formulaire par formulaire (attribut data-form) :
+     - email : adresse qui reçoit la demande ;
+     - web3formsKey : clé Web3Forms (web3forms.com) créée AVEC CETTE MÊME adresse.
+       Clé vide = envoi par FormSubmit (formsubmit.co) vers l'adresse. */
+  var FORMS = {
+    contact: { email: "seftzakari213@gmail.com", web3formsKey: "a52e4019-1e38-4a5a-b0a4-b46c816bfa7b" },
+    devis:   { email: "parebriseexpress30@gmail.com", web3formsKey: "" }
+  };
   var WHATSAPP_NUMBER = "33759870845"; // format international sans "+" ni espaces
 
   /* ---------- Aperçu d'une palette : ajouter ?palette=nom à l'adresse ---------- */
@@ -89,6 +92,8 @@
 
   document.querySelectorAll("form[data-request]").forEach(function (form) {
     var subject = form.getAttribute("data-request");
+    var dest = FORMS[form.getAttribute("data-form")] || { email: CONTACT_EMAIL, web3formsKey: "" };
+    var endpoint = dest.web3formsKey ? "https://api.web3forms.com/submit" : "https://formsubmit.co/ajax/" + dest.email;
     var success = form.querySelector(".form-success");
     var submitBtn = form.querySelector('button[type="submit"]');
 
@@ -109,7 +114,7 @@
     if (success) success.parentNode.insertBefore(error, success.nextSibling); else form.appendChild(error);
 
     function mailtoHref(fields) {
-      return "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) +
+      return "mailto:" + dest.email + "?subject=" + encodeURIComponent(subject) +
         "&body=" + encodeURIComponent(asLines(fields).join("\n") + "\n\n— Envoyé depuis le site Pare Brise Express");
     }
 
@@ -119,8 +124,8 @@
       if (!form.reportValidity()) return;
       var fields = collect(form);
       var payload;
-      if (WEB3FORMS_KEY) {
-        payload = { access_key: WEB3FORMS_KEY, subject: subject, from_name: "Site PARE BRISE EXPRESS", botcheck: "" };
+      if (dest.web3formsKey) {
+        payload = { access_key: dest.web3formsKey, subject: subject, from_name: "Site PARE BRISE EXPRESS", botcheck: "" };
         fields.forEach(function (f) { payload[f.label] = f.value; if (f.name === "email") payload.replyto = f.value; });
       } else {
         payload = { _subject: subject, _template: "table", _captcha: "false" };
@@ -137,7 +142,7 @@
       var ctrl = window.AbortController ? new AbortController() : null;
       var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
 
-      fetch(FORM_ENDPOINT, {
+      fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify(payload),
@@ -146,7 +151,9 @@
         if (!d || (d.success !== true && d.success !== "true")) throw new Error("envoi refusé");
         // Suivi Google Ads / GTM : demande réellement reçue
         window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({ event: "formulaire_envoye", formulaire: subject });
+        window.dataLayer.push({ event: "formulaire_envoye", formulaire: subject, type_formulaire: form.getAttribute("data-form") });
+        // Événement standard Google pour l'objectif « Envoi de formulaire pour prospects » (Submit lead form)
+        window.dataLayer.push({ event: "generate_lead", lead_source: form.getAttribute("data-form") });
         if (success) success.classList.add("show");
         form.reset();
       }).catch(function () {
