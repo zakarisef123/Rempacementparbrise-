@@ -9,8 +9,8 @@
      - web3formsKey : clé Web3Forms (web3forms.com) créée AVEC CETTE MÊME adresse.
        Clé vide = envoi par FormSubmit (formsubmit.co) vers l'adresse. */
   var FORMS = {
-    contact: { email: "seftzakari213@gmail.com", web3formsKey: "a52e4019-1e38-4a5a-b0a4-b46c816bfa7b" },
-    devis:   { email: "seftzakari213@gmail.com", web3formsKey: "a52e4019-1e38-4a5a-b0a4-b46c816bfa7b" }
+    contact: { email: "seftzakari213@gmail.com", web3formsKey: "eae4677e-5767-429e-9d2c-a818691ec25e" },
+    devis:   { email: "seftzakari213@gmail.com", web3formsKey: "eae4677e-5767-429e-9d2c-a818691ec25e" }
   };
   var WHATSAPP_NUMBER = "33759870845"; // format international sans "+" ni espaces
 
