@@ -64,8 +64,8 @@ Les demandes sont envoyées directement par e-mail, sans serveur. La destination
 
 | Formulaire | Reçu sur | Service |
 |---|---|---|
-| Contact (`contact.html`) | seftzakari213@gmail.com | Web3Forms (clé `a52e4019-…`) |
-| Devis (`devis.html`) | seftzakari213@gmail.com | Web3Forms (clé `a52e4019-…`) |
+| Contact (`contact.html`) | seftzakari213@gmail.com | Web3Forms (clé `eae4677e-…`) |
+| Devis (`devis.html`) | seftzakari213@gmail.com | Web3Forms (clé `eae4677e-…`) |
 
 Une clé Web3Forms se crée gratuitement sur web3forms.com **avec l'adresse qui doit recevoir
 les demandes**. Sans clé, FormSubmit demande une activation par e-mail à la première demande.
